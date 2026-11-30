@@ -1263,3 +1263,14 @@ a.daily__step:hover, a.daily__step:focus-visible { background: var(--brand-700);
   .org__units { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 16px; }
   .org__units::before, .org__unit::before, .org__unit::after { display: none; }
 }
+
+/* Chân trang thấp hơn: giảm khoảng đệm, logo nhỏ lại (cỡ chữ giữ nguyên) */
+.site-footer { padding-top: 26px; }
+.site-footer__grid { padding-bottom: 18px; row-gap: 18px; }
+.footer-logo { margin-bottom: 8px; padding: 6px 10px; }
+.footer-logo img { width: 92px; }
+.site-footer__title { margin-bottom: 6px; }
+.site-footer__links a { min-height: 26px; }
+.site-footer__contact { gap: 8px; }
+.site-footer__bottom { padding-block: 10px; row-gap: 4px; }
+@media (hover: hover) and (pointer: fine) { .site-footer__bottom .to-top { min-height: 28px; } }
