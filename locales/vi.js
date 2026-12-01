@@ -6,7 +6,7 @@ module.exports = {
     home: 'Trang chủ', about: 'Giới thiệu', plant: 'Nhà máy', ir: 'Cổ đông',
     news: 'Tin tức', careers: 'Tuyển dụng', gallery: 'Thư viện', contact: 'Liên hệ',
     menu: 'Mở menu', close: 'Đóng menu', switchLang: 'Switch to English',
-    login: 'Đăng nhập', admin: 'Quản trị',
+    login: 'Đăng nhập', admin: 'Quản trị', logout: 'Đăng xuất',
   },
   common: {
     readMore: 'Xem chi tiết', viewAll: 'Xem tất cả', back: 'Quay lại', download: 'Tải xuống',
@@ -267,6 +267,8 @@ module.exports = {
     companiesLabel: 'Chọn công ty',
     changePw: 'Bạn đang dùng mật khẩu ban đầu (số CCCD). Để bảo mật, nên đổi sang mật khẩu riêng.',
     changePwLink: 'Đổi mật khẩu',
+    signedInAs: 'Đang đăng nhập:',
+    logoutSwitch: 'Đăng xuất / đổi tài khoản',
     lead: 'Thông tin dành cho cổ đông và nhà đầu tư của Công ty cổ phần Thủy điện Mường Kim.',
     all: 'Tất cả',
     categories: {

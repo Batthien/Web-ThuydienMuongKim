@@ -1274,3 +1274,19 @@ a.daily__step:hover, a.daily__step:focus-visible { background: var(--brand-700);
 .site-footer__contact { gap: 8px; }
 .site-footer__bottom { padding-block: 10px; row-gap: 4px; }
 @media (hover: hover) and (pointer: fine) { .site-footer__bottom .to-top { min-height: 28px; } }
+
+/* Đăng xuất trên website (đầu trang, menu điện thoại, mục Cổ đông) */
+.logout-form { display: contents; }
+button.header-login { padding: 0; cursor: pointer; font: inherit; }
+.header-tools .header-logout { margin-left: 6px; }
+button.main-nav__lang { display: flex; align-items: center; justify-content: center; gap: .5em; width: 100%; min-height: 56px; border: 0; background: none; font: inherit; font-size: 1.1rem; font-weight: 600; color: var(--brand-700); cursor: pointer; }
+.logout-form__who { font-weight: 400; opacity: .75; }
+.ir-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 16px; padding: 12px 16px; border-radius: var(--radius); background: var(--mist); border: 1px solid var(--line); }
+.ir-account p { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--text); text-align: start; }
+.ir-account p .icon { width: 20px; height: 20px; color: var(--brand-700); flex-shrink: 0; }
+.ir-account strong { color: var(--ink); }
+.ir-account__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ir-account__actions a { color: var(--brand-700); font-weight: 600; font-size: .92rem; }
+.ir-account__actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--brand-700); color: #fff; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; transition: background .2s; }
+.ir-account__actions button:hover { background: var(--brand-900); }
+.ir-account__actions button .icon { width: 16px; height: 16px; }

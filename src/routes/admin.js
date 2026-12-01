@@ -74,7 +74,9 @@ router.post('/login', loginLimiter, requireCsrf, (req, res) => {
 
 router.post('/logout', requireCsrf, (req, res) => {
   req.session = null;
-  res.redirect('/admin/login');
+  // Đăng xuất từ website: về lại trang đang xem (chỉ nhận đường dẫn nội bộ /vi, /en) để đăng nhập tài khoản khác
+  const back = String(req.body.next || '');
+  res.redirect(/^\/(vi|en)(\/[\w\-/]*)?(\?[\w=&-]*)?$/.test(back) ? back : '/admin/login');
 });
 
 router.use(requireAdmin);

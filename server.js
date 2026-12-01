@@ -79,6 +79,7 @@ app.use((req, res, next) => {
   res.locals.isLoggedIn = Boolean(req.session && req.session.userId);
   const user = userOf(req);
   res.locals.userRole = user ? user.role : null;
+  res.locals.userName = user ? (user.display_name || user.username) : '';
   res.locals.canViewIR = canViewIR(res.locals.userRole);
   res.locals.irCompanies = companiesFor(user); // công ty được xem trong mục Cổ đông
   // Chỉ Quản trị viên mới có công cụ căn chỉnh ảnh trên trang

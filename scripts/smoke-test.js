@@ -288,6 +288,15 @@ const ok = (cond, msg) => { console.log(`${cond ? '  ✓' : '  ✗'} ${msg}`); i
   ok(r.status === 302, 'Đăng nhập họ tên viết hoa + CCCD có dấu cách');
   html = await (await req('/vi/co-dong?company=mk')).text();
   ok(html.includes('Báo cáo tài chính 2025') && html.includes('?company=tu'), 'Cổ đông 2 công ty xem được cả Mường Kim và Than Uyên');
+  ok(html.includes('class="ir-account"') && html.includes('header-logout') && !html.includes('href="/admin" rel="nofollow"'), 'Cổ đông thấy tên mình và nút đăng xuất, không thấy nút Quản trị');
+  r = await req('/admin/logout', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ _csrf: csrfFrom(html), next: '/vi/co-dong?company=mk' }) });
+  ok(r.status === 302 && r.headers.get('location') === '/vi/co-dong?company=mk', 'Đăng xuất từ website quay lại đúng trang');
+  html = await (await req('/vi/co-dong')).text();
+  ok(html.includes('ir-lock') && !html.includes('header-logout'), 'Sau đăng xuất mục Cổ đông bị khoá lại');
+  r = await loginHolder('Nguyễn Văn An', '035190001234');
+  html = await (await req('/vi/co-dong')).text();
+  r = await req('/admin/logout', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ _csrf: csrfFrom(html), next: '//evil.example/x' }) });
+  ok(r.headers.get('location') === '/admin/login', 'Không chuyển hướng ra trang ngoài khi đăng xuất');
   r = await loginHolder('Nguyễn Văn An', '999999999999');
   ok(r.status === 401, 'Sai số CCCD thì không đăng nhập được');
 

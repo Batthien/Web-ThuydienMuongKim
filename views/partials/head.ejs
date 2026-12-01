@@ -73,7 +73,10 @@
       <div class="main-nav__extra">
         <a class="btn btn--primary" href="<%= url('contact') %>"><%= t('nav.contact') %></a>
         <a class="main-nav__lang" href="<%= altUrl %>" hreflang="<%= other %>" lang="<%= other %>"><%- icon('globe') %><%= t('nav.switchLang') %></a>
-        <a class="main-nav__lang" href="<%= isLoggedIn ? '/admin' : '/admin/login' %>" rel="nofollow"><%- icon(isLoggedIn ? 'gauge' : 'users') %><%= isLoggedIn ? t('nav.admin') : t('nav.login') %></a>
+        <% const isViewer = ['leader', 'shareholder'].includes(userRole); %>
+        <% if (!isLoggedIn) { %><a class="main-nav__lang" href="/admin/login" rel="nofollow"><%- icon('users') %><%= t('nav.login') %></a><% } %>
+        <% if (isLoggedIn && !isViewer) { %><a class="main-nav__lang" href="/admin" rel="nofollow"><%- icon('gauge') %><%= t('nav.admin') %></a><% } %>
+        <% if (isLoggedIn && locals.csrf) { %><form class="logout-form" method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= currentPath %>"><button class="main-nav__lang" type="submit"><%- icon('logout') %><%= t('nav.logout') %><% if (userName) { %> <span class="logout-form__who">(<%= userName %>)</span><% } %></button></form><% } %>
       </div>
     </nav>
     <div class="header-tools">
@@ -81,7 +84,12 @@
         <a href="/vi<%= lang === 'vi' ? currentPath.slice(3) : altUrl.slice(3) %>" <%- lang === 'vi' ? 'aria-current="true"' : '' %> hreflang="vi" lang="vi">VI</a>
         <a href="/en<%= lang === 'en' ? currentPath.slice(3) : altUrl.slice(3) %>" <%- lang === 'en' ? 'aria-current="true"' : '' %> hreflang="en" lang="en">EN</a>
       </nav>
-      <a class="header-login" href="<%= isLoggedIn ? '/admin' : '/admin/login' %>" rel="nofollow" aria-label="<%= isLoggedIn ? t('nav.admin') : t('nav.login') %>" title="<%= isLoggedIn ? t('nav.admin') : t('nav.login') %>"><%- icon(isLoggedIn ? 'gauge' : 'users') %></a>
+      <% if (!isLoggedIn) { %>
+      <a class="header-login" href="/admin/login" rel="nofollow" aria-label="<%= t('nav.login') %>" title="<%= t('nav.login') %>"><%- icon('users') %></a>
+      <% } else { %>
+      <% if (!['leader', 'shareholder'].includes(userRole)) { %><a class="header-login" href="/admin" rel="nofollow" aria-label="<%= t('nav.admin') %>" title="<%= t('nav.admin') %>"><%- icon('gauge') %></a><% } %>
+      <% if (locals.csrf) { %><form class="logout-form" method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= currentPath %>"><button class="header-login header-logout" type="submit" aria-label="<%= t('nav.logout') %><%= userName ? ' – ' + userName : '' %>" title="<%= t('nav.logout') %><%= userName ? ' (' + userName + ')' : '' %>"><%- icon('logout') %></button></form><% } %>
+      <% } %>
     </div>
     <a class="btn btn--primary header-cta" href="<%= url('contact') %>" <%- page.key === 'contact' ? 'aria-current="page"' : '' %>><%= t('nav.contact') %></a>
     <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-nav-toggle

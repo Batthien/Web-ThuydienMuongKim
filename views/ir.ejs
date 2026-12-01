@@ -4,6 +4,13 @@
 
 <section class="section">
   <div class="container">
+    <div class="ir-account">
+      <p><%- icon('users') %><span><%= t('ir.signedInAs') %> <strong><%= userName %></strong></span></p>
+      <div class="ir-account__actions">
+        <a href="/admin/account"><%= t('ir.changePwLink') %></a>
+        <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= currentPath %>"><button type="submit"><%- icon('logout') %><span><%= t('ir.logoutSwitch') %></span></button></form>
+      </div>
+    </div>
     <% if (initialPw) { %>
       <div class="ir-notice" role="status"><%- icon('shield') %><p><%= t('ir.changePw') %> <a href="/admin/account"><%= t('ir.changePwLink') %></a></p></div>
     <% } %>

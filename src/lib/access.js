@@ -22,7 +22,7 @@ const COMPANIES = [
 const COMPANY_CODES = COMPANIES.map((c) => c.code);
 const companyOf = (code) => COMPANIES.find((c) => c.code === code) || null;
 
-const userStmt = db.prepare('SELECT id, role FROM users WHERE id = ?');
+const userStmt = db.prepare('SELECT id, role, username, display_name FROM users WHERE id = ?');
 const linkStmt = db.prepare('SELECT company FROM user_companies WHERE user_id = ?');
 
 /** Người đang đăng nhập: { id, role } hoặc null */
