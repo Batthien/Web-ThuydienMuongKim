@@ -1289,3 +1289,10 @@ button.main-nav__lang { display: flex; align-items: center; justify-content: cen
 .sister-card h4 { font-size: 1.2rem; }                             /* > giới thiệu .95rem */
 .mini-timeline strong { font-size: 1.06rem; }                      /* > mô tả mốc .9rem */
 .mini-timeline span:not(.mini-timeline__year) { font-size: .9rem; }
+
+/* Thứ bậc tiêu đề mục: nhãn mục (VỀ CHÚNG TÔI, PHÁT TRIỂN BỀN VỮNG…) là tiêu đề chính — to hơn dòng tiêu đề phụ bên dưới */
+.eyebrow { font-size: clamp(1.45rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: .03em; line-height: 1.25; color: var(--brand-800); margin-bottom: .55rem; gap: .5em; flex-wrap: wrap; }
+.eyebrow::before, .section-head--center .eyebrow::after { width: 36px; height: 3px; }
+.eyebrow--light { color: #d6e8ee; }
+.eyebrow + .section-title, .daily .eyebrow + .section-title { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+.eyebrow + .section-title .slogan { font-size: inherit; }
