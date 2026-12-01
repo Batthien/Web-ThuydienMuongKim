@@ -267,8 +267,6 @@ module.exports = {
     companiesLabel: 'Choose a company',
     changePw: 'You are still using your initial password (ID card number). For security, please set your own password.',
     changePwLink: 'Change password',
-    signedInAs: 'Signed in as',
-    logoutSwitch: 'Log out / switch account',
     lead: 'Information for shareholders and investors of Muong Kim Hydropower JSC.',
     all: 'All',
     categories: {

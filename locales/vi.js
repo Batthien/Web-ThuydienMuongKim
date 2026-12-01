@@ -267,8 +267,6 @@ module.exports = {
     companiesLabel: 'Chọn công ty',
     changePw: 'Bạn đang dùng mật khẩu ban đầu (số CCCD). Để bảo mật, nên đổi sang mật khẩu riêng.',
     changePwLink: 'Đổi mật khẩu',
-    signedInAs: 'Đang đăng nhập:',
-    logoutSwitch: 'Đăng xuất / đổi tài khoản',
     lead: 'Thông tin dành cho cổ đông và nhà đầu tư của Công ty cổ phần Thủy điện Mường Kim.',
     all: 'Tất cả',
     categories: {
