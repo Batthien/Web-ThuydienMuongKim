@@ -80,6 +80,33 @@ module.exports = {
       prev: 'Ngày trước', next: 'Ngày sau', latest: 'Mới nhất', pick: 'Chọn ngày xem số liệu', go: 'Xem',
       noDay: 'Chưa có số liệu sản xuất của ngày này; lũy kế tính đến ngày đã chọn.',
     },
+    profile: {
+      eyebrow: 'Tầm nhìn & sứ mệnh',
+      title: 'Quản lý, vận hành thủy điện chuyên nghiệp – hiệu quả – bền vững',
+      stats: [
+        { num: '2015', label: 'Năm thành lập Công ty' },
+        { num: '13,5 MW', label: 'Công suất Nhà máy Thủy điện Mường Kim' },
+        { num: '46+ triệu kWh', label: 'Sản lượng điện bình quân mỗi năm' },
+        { num: '50,5 MW', label: 'Tổng công suất 4 nhà máy / dự án đầu tư' },
+      ],
+      more: 'Tìm hiểu về Công ty',
+    },
+    showcase: {
+      eyebrow: 'Hình ảnh nhà máy',
+      title: 'Những công trình thủy điện giữa núi rừng Tây Bắc',
+      more: 'Xem thư viện ảnh',
+      items: [
+        { src: '/media/dam/dam-01', plant: 'muong-kim', cap: 'Đập tràn Nhà máy Thủy điện Mường Kim mùa nước' },
+        { src: '/media/plant/plant-04', plant: 'muong-kim', cap: 'Nhà máy Thủy điện Mường Kim' },
+        { src: '/media/plant/plant-06', plant: 'muong-kim', cap: 'Trạm biến áp 110 kV giữa núi rừng' },
+        { src: '/media/plant-mk2/plant-mk2-10', plant: 'muong-kim-2', cap: 'Khuôn viên xanh Nhà máy Mường Kim II' },
+        { src: '/media/plant-pl/plant-pl-01', plant: 'phieng-luc', cap: 'Nhà máy Thủy điện Phiêng Lúc giữa thung lũng' },
+        { src: '/media/plant-pl/plant-pl-04', plant: 'phieng-luc', cap: 'Đập tràn cửa van và hồ chứa Phiêng Lúc' },
+        { src: '/media/plant-hb2/plant-hb2-03', plant: 'ho-bon-2', cap: 'Đập tràn cửa van Hồ Bốn 2 xả nước' },
+        { src: '/media/plant-mk2/plant-mk2-04', plant: 'muong-kim-2', cap: 'Hồ chứa trên suối Nậm Kim' },
+        { src: '/media/plant/plant-09', plant: 'muong-kim', cap: 'Gian máy với 3 tổ máy Francis trục ngang' },
+      ],
+    },
     pillarsEyebrow: 'Phát triển bền vững',
     pillarsTitle: 'Cam kết của chúng tôi',
     pillars: [

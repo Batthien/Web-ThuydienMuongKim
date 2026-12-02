@@ -1296,3 +1296,37 @@ button.main-nav__lang { display: flex; align-items: center; justify-content: cen
 .eyebrow--light { color: #d6e8ee; }
 .eyebrow + .section-title, .daily .eyebrow + .section-title { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
 .eyebrow + .section-title .slogan { font-size: inherit; }
+
+/* Trang chủ: Tầm nhìn & sứ mệnh (nền ảnh nhà máy tối) */
+.profile-band__bg { position: absolute; inset: 0; z-index: -2; }
+.profile-band__bg img { width: 100%; height: 100%; object-fit: cover; }
+.profile-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 31, 40, .9), rgba(4, 31, 40, .82) 50%, rgba(4, 31, 40, .94)); }
+.profile-band .section-head { max-width: 860px; }
+.profile-band__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.profile-band__card { padding: 26px 24px; border-radius: var(--radius-lg); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(6px); }
+.profile-band__card h3 { margin: 12px 0 8px; font-size: 1.3rem; color: #fff; }
+.profile-band__card p { margin: 0; color: #c9dde5; font-size: .98rem; }
+.profile-band__icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(127, 211, 168, .16); color: var(--accent-soft); }
+.profile-band__icon .icon { width: 22px; height: 22px; }
+.profile-band__values { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.profile-band__values li { display: flex; align-items: center; gap: 8px; color: #e4f0f4; font-weight: 600; font-size: .98rem; }
+.profile-band__values .icon { width: 16px; height: 16px; color: var(--accent-soft); flex-shrink: 0; }
+p.profile-band__slogan { font-style: italic; color: var(--accent-soft); font-weight: 600; }
+.profile-band__stats { list-style: none; margin: 28px 0 0; padding: 22px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.profile-band__stats li { display: grid; gap: 4px; }
+.profile-band__stats strong { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.02em; }
+.profile-band__stats span { font-size: .9rem; color: #a9c4cf; text-align: start; }
+.profile-band__more { margin-top: 28px; }
+@media (max-width: 960px) { .profile-band__grid { grid-template-columns: 1fr; } .profile-band__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Trang chủ: ảnh đẹp các nhà máy */
+.showcase__grid { grid-auto-rows: clamp(170px, 15vw, 230px); }
+.showcase .mosaic__cap { font-size: .92rem; }
+.showcase .mosaic__cap small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 2px; }
+@media (max-width: 760px) {
+  .showcase__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 10px; }
+  .showcase__grid .mosaic__item:first-child { grid-column: 1 / -1; grid-row: span 2; }
+}
+.profile-band::before { background: linear-gradient(180deg, rgba(4, 31, 40, .8), rgba(4, 31, 40, .62) 45%, rgba(4, 31, 40, .9)); }
+.profile-band__card p, .profile-band__card li { text-align: start; }
+.profile-band__card { background: rgba(4, 31, 40, .45); }

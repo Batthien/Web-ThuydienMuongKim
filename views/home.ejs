@@ -69,6 +69,40 @@
   </div>
 </section>
 
+<%# Tầm nhìn, sứ mệnh, giá trị cốt lõi + các con số (nội dung lấy từ trang Giới thiệu) %>
+<% const P = t('home.profile'); %>
+<section class="section section--dark profile-band">
+  <div class="profile-band__bg" aria-hidden="true"><%- h.img('/media/plant-pl/plant-pl-01', '', { sizes: '100vw' }) %></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow--light"><%= P.eyebrow %></p>
+      <h2 class="section-title"><%= P.title %></h2>
+    </div>
+    <div class="profile-band__grid">
+      <article class="profile-band__card reveal">
+        <span class="profile-band__icon"><%- icon('growth') %></span>
+        <h3><%= t('about.visionTitle') %></h3>
+        <p><%= t('about.vision') %></p>
+      </article>
+      <article class="profile-band__card reveal" style="--i:1">
+        <span class="profile-band__icon"><%- icon('zap') %></span>
+        <h3><%= t('about.missionTitle') %></h3>
+        <p><%= t('about.mission') %></p>
+      </article>
+      <article class="profile-band__card reveal" style="--i:2">
+        <span class="profile-band__icon"><%- icon('shield') %></span>
+        <h3><%= t('about.valuesTitle') %></h3>
+        <ul class="profile-band__values"><% t('about.values').forEach((v) => { %><li><%- icon('check') %><span><%= v.title || v.name %></span></li><% }) %></ul>
+        <p class="profile-band__slogan">“<%= t('about.slogan') %>”</p>
+      </article>
+    </div>
+    <ul class="profile-band__stats reveal">
+      <% P.stats.forEach((st) => { %><li><strong><%= st.num %></strong><span><%= st.label %></span></li><% }) %>
+    </ul>
+    <a class="btn btn--light profile-band__more" href="<%= url('about') %>"><span><%= P.more %></span><%- icon('arrow-right') %></a>
+  </div>
+</section>
+
 <section class="section pillars">
   <div class="container">
     <div class="section-head reveal">
@@ -82,6 +116,30 @@
           <h3><%= p.title %></h3>
           <p><%= p.text %></p>
         </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%# Ảnh đẹp các nhà máy — bấm để xem lớn %>
+<% const S = t('home.showcase'); const plantName = (id) => (t('plant.plants').find((x) => x.id === id) || {}).name || ''; %>
+<section class="section showcase">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="eyebrow"><%= S.eyebrow %></p>
+        <h2 class="section-title"><%= S.title %></h2>
+      </div>
+      <a class="link-arrow" href="<%= url('gallery') %>"><%= S.more %> <%- icon('arrow-right') %></a>
+    </div>
+    <div class="mosaic showcase__grid" data-lightbox data-label-close="<%= t('gallery.close') %>" data-label-prev="<%= t('gallery.prev') %>" data-label-next="<%= t('gallery.next') %>">
+      <% S.items.forEach((p, i) => { %>
+        <a class="mosaic__item reveal" style="--i:<%= i %>" href="<%= h.imgUrl(p.src, 1920) %>" data-lightbox-item data-caption="<%= p.cap %> — <%= plantName(p.plant) %>">
+          <%- h.img(p.src, p.cap, { sizes: i === 0 ? '(min-width: 1024px) 620px, 100vw' : '(min-width: 1024px) 310px, 50vw', width: 640 }) %>
+          <span class="mosaic__cap"><small><%= plantName(p.plant) %></small><%= p.cap %></span>
+          <span class="gallery-grid__zoom" aria-hidden="true"><%- icon('expand') %></span>
+          <span class="sr-only"><%= t('gallery.open') %></span>
+        </a>
       <% }) %>
     </div>
   </div>

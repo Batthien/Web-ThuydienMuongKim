@@ -80,6 +80,33 @@ module.exports = {
       prev: 'Previous day', next: 'Next day', latest: 'Latest', pick: 'Choose a date', go: 'View',
       noDay: 'No production figures were reported for this day; cumulative totals run to the selected date.',
     },
+    profile: {
+      eyebrow: 'Vision & mission',
+      title: 'Professional, efficient and sustainable hydropower operation',
+      stats: [
+        { num: '2015', label: 'Year the Company was founded' },
+        { num: '13.5 MW', label: 'Capacity of the Muong Kim Hydropower Plant' },
+        { num: '46m+ kWh', label: 'Average annual electricity output' },
+        { num: '50.5 MW', label: 'Combined capacity of our 4 plants / projects' },
+      ],
+      more: 'About the Company',
+    },
+    showcase: {
+      eyebrow: 'Our plants in pictures',
+      title: 'Hydropower works in the North-West highlands',
+      more: 'Open the photo gallery',
+      items: [
+        { src: '/media/dam/dam-01', plant: 'muong-kim', cap: 'Muong Kim spillway in the flood season' },
+        { src: '/media/plant/plant-04', plant: 'muong-kim', cap: 'Muong Kim Hydropower Plant' },
+        { src: '/media/plant/plant-06', plant: 'muong-kim', cap: '110 kV substation among the mountains' },
+        { src: '/media/plant-mk2/plant-mk2-10', plant: 'muong-kim-2', cap: 'The green grounds of Muong Kim II' },
+        { src: '/media/plant-pl/plant-pl-01', plant: 'phieng-luc', cap: 'Phieng Luc Hydropower Plant in its valley' },
+        { src: '/media/plant-pl/plant-pl-04', plant: 'phieng-luc', cap: 'Phieng Luc gated spillway and reservoir' },
+        { src: '/media/plant-hb2/plant-hb2-03', plant: 'ho-bon-2', cap: 'Ho Bon 2 gated spillway releasing water' },
+        { src: '/media/plant-mk2/plant-mk2-04', plant: 'muong-kim-2', cap: 'Reservoir on the Nam Kim stream' },
+        { src: '/media/plant/plant-09', plant: 'muong-kim', cap: 'Machine hall with three horizontal Francis units' },
+      ],
+    },
     pillarsEyebrow: 'Sustainability',
     pillarsTitle: 'Our commitments',
     pillars: [
