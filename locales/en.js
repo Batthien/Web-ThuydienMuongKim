@@ -174,6 +174,8 @@ module.exports = {
     visionHeading: 'Our long-term direction',
     visionPoints: ['Professional', 'Efficient', 'Sustainable'],
     missionTitle: 'Mission',
+    missionHeading: 'Clean power, shared value',
+    missionFor: ['Shareholders', 'Partners', 'Employees', 'Society'],
     mission: 'To use water resources for optimal, efficient generation and to manage and operate the plant safely — supplying electricity for the nation’s economic development and creating value for shareholders, partners, employees and society.',
     philosophyTitle: 'Business philosophy',
     slogan: 'Keeping trust, sustaining value',

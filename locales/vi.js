@@ -174,6 +174,8 @@ module.exports = {
     visionHeading: 'Định hướng phát triển dài hạn',
     visionPoints: ['Chuyên nghiệp', 'Hiệu quả', 'Bền vững'],
     missionTitle: 'Sứ mệnh',
+    missionHeading: 'Nguồn điện sạch, lợi ích hài hòa',
+    missionFor: ['Cổ đông', 'Đối tác', 'Người lao động', 'Xã hội'],
     mission: 'Sử dụng nguồn tài nguyên nước đảm bảo phát điện tối ưu, hiệu quả; quản lý và vận hành nhà máy an toàn, góp phần cung cấp điện năng cho phát triển kinh tế đất nước, đem lại lợi ích cho cổ đông, đối tác, người lao động và xã hội.',
     philosophyTitle: 'Triết lý kinh doanh',
     slogan: 'Giữ trọn niềm tin, vững bền lợi ích',

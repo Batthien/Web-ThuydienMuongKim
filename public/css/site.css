@@ -1330,3 +1330,14 @@ p.profile-band__slogan { font-style: italic; color: var(--accent-soft); font-wei
 .profile-band::before { background: linear-gradient(180deg, rgba(4, 31, 40, .8), rgba(4, 31, 40, .62) 45%, rgba(4, 31, 40, .9)); }
 .profile-band__card p, .profile-band__card li { text-align: start; }
 .profile-band__card { background: rgba(4, 31, 40, .45); }
+
+/* Giới thiệu: Tầm nhìn và Sứ mệnh là hai mục riêng (chữ + ảnh) */
+.vm-split__text { font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.75; color: var(--text); margin: 0 0 20px; }
+.vm-split__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.vm-split__chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: linear-gradient(140deg, var(--brand-800), var(--brand-600)); color: #fff; font-weight: 600; font-size: .95rem; }
+.vm-split__chips .icon { width: 16px; height: 16px; color: var(--accent-soft); }
+.vm-split__media { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+.vm-split__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.vm-split__media:hover img { transform: scale(1.04); }
+.vm-split__badge { position: absolute; left: 18px; bottom: 18px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: rgba(4, 31, 40, .72); color: var(--accent-soft); backdrop-filter: blur(6px); }
+.vm-split__badge .icon { width: 28px; height: 28px; }

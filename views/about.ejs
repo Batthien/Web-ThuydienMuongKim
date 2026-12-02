@@ -81,24 +81,33 @@
   </div>
 </section>
 
+<%# Tầm nhìn và Sứ mệnh: hai mục riêng %>
 <section class="section section--tint about-section" id="vision" aria-labelledby="vision-title">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
+  <div class="container split vm-split">
+    <div class="split__text reveal">
       <p class="eyebrow"><%= t('about.visionTitle') %></p>
       <h2 class="section-title" id="vision-title"><%= t('about.visionHeading') %></h2>
+      <p class="vm-split__text"><%= t('about.vision') %></p>
+      <ul class="vm-split__chips"><% t('about.visionPoints').forEach((v) => { %><li><%- icon('check') %><%= v %></li><% }) %></ul>
     </div>
-    <div class="vm-grid">
-      <article class="vm-card vm-card--accent reveal">
-        <span class="vm-card__icon"><%- icon('growth') %></span>
-        <h3><%= t('about.visionTitle') %></h3>
-        <p><%= t('about.vision') %></p>
-        <ul class="vm-card__chips"><% t('about.visionPoints').forEach((v) => { %><li><%- icon('check') %><%= v %></li><% }) %></ul>
-      </article>
-      <article class="vm-card vm-card--accent reveal">
-        <span class="vm-card__icon"><%- icon('zap') %></span>
-        <h3><%= t('about.missionTitle') %></h3>
-        <p><%= t('about.mission') %></p>
-      </article>
+    <div class="split__media vm-split__media reveal">
+      <%- h.img('/media/plant-mk2/plant-mk2-10', t('about.visionTitle'), { sizes: '(min-width: 900px) 560px, 100vw', width: 1280 }) %>
+      <span class="vm-split__badge" aria-hidden="true"><%- icon('growth') %></span>
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="mission" aria-labelledby="mission-title">
+  <div class="container split vm-split vm-split--media-first">
+    <div class="split__media vm-split__media reveal">
+      <%- h.img('/media/plant/plant-06', t('about.missionTitle'), { sizes: '(min-width: 900px) 560px, 100vw', width: 1280 }) %>
+      <span class="vm-split__badge" aria-hidden="true"><%- icon('zap') %></span>
+    </div>
+    <div class="split__text reveal">
+      <p class="eyebrow"><%= t('about.missionTitle') %></p>
+      <h2 class="section-title" id="mission-title"><%= t('about.missionHeading') %></h2>
+      <p class="vm-split__text"><%= t('about.mission') %></p>
+      <ul class="vm-split__chips"><% t('about.missionFor').forEach((v) => { %><li><%- icon('check') %><%= v %></li><% }) %></ul>
     </div>
   </div>
 </section>
